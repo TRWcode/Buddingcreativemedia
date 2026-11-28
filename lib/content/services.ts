@@ -323,5 +323,5 @@ export const servicesIndex: SectionIntro = {
   eyebrow: "In één oogopslag",
   title: "Waar we mee helpen",
   description:
-    "Alles wat we maken, op één rij. Tik op de dienst die het dichtst bij je vraag ligt. Je springt meteen naar de uitleg eronder.",
+    "Kies een dienst en je ziet meteen wat hij inhoudt, waarvoor hij meestal wordt ingezet en hoe dat eruitziet.",
 };

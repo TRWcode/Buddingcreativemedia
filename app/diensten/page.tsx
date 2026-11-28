@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { ContactCta } from "@/components/sections/ContactCta";
-import { ServiceDetail } from "@/components/sections/ServiceDetail";
-import { ServiceIndex } from "@/components/sections/ServiceIndex";
+import { ServiceExplorer } from "@/components/sections/ServiceExplorer";
 import { ServicesHero } from "@/components/sections/ServicesHero";
-import { services, servicesPage } from "@/lib/content/services";
+import { servicesPage } from "@/lib/content/services";
 import { dienstenHref } from "@/lib/content/site";
 
 export const metadata: Metadata = {
@@ -13,20 +12,14 @@ export const metadata: Metadata = {
 };
 
 /**
- * De pagina loopt van breed naar smal: eerst waar dit over gaat (de kop met
- * beeld), dan alle negen namen op één scherm (de index), en pas daarna de
- * uitleg per discipline. Wie precies weet wat hij zoekt is bij de index al
- * klaar en springt; wie het nog niet weet leest gewoon door.
+ * Kop met beeld, dan het hele aanbod in één blok, dan het contactblok. Elke
+ * tekst staat één keer op de pagina; zie `ServiceExplorer` voor waarom.
  */
 export default function DienstenPage() {
   return (
     <>
       <ServicesHero />
-      <ServiceIndex />
-
-      {services.map((service) => (
-        <ServiceDetail key={service.id} service={service} />
-      ))}
+      <ServiceExplorer />
 
       <ContactCta />
     </>
