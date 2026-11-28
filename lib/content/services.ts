@@ -87,7 +87,9 @@ export const services: readonly Service[] = [
     title: "Fotografie",
     description:
       "Foto's waar je jaren mee vooruit kunt — op de werkvloer, op het podium en voor de camera.",
-    lead: "We werken snel op locatie, houden rekening met iedereen die ondertussen doorwerkt, en leveren een selectie die je meteen op je site, in je vacatures en op social kunt zetten.",
+    // De lead van beide disciplines is de tekst van de klant zelf, van de oude
+    // homepage. "Professioneel én bruikbaar" is precies wat een opdrachtgever wil.
+    lead: "We maken zakelijke portretten, leggen events vast en verzorgen bedrijfsfotografie die jouw verhaal versterkt. Met oog voor detail en duidelijke communicatie zorgen we voor beelden die professioneel én bruikbaar zijn.",
     items: [
       {
         name: "Bedrijfsreportage",
@@ -116,7 +118,7 @@ export const services: readonly Service[] = [
       {
         name: "Zakelijk portret",
         summary: "Eén gezicht of het hele team",
-        body: "Een portret waarop je jezelf herkent en dat naast dat van je collega's kan staan. Iedereen in dezelfde opzet, zodat een teampagina er als één geheel uitziet.",
+        body: "Een portret waarop je jezelf herkent en dat naast dat van je collega's kan staan. Iedereen in dezelfde opzet, zodat een teampagina er als één geheel uitziet. We houden het ontspannen, want als je je op je gemak voelt, krijg je de beste beelden.",
         examples: ["LinkedIn en website", "Teamserie in één stijl", "Op locatie of in de studio"],
         thumb: {
           src: "/media/cases/studio-portretsessie.jpg",
@@ -167,12 +169,13 @@ export const services: readonly Service[] = [
     title: "Videografie",
     description:
       "Video die mensen uitkijken: kort, helder en gemaakt voor het kanaal waar hij terechtkomt.",
-    lead: "We bedenken de opzet voordat er iets draait, filmen efficiënt op locatie en monteren naar het kanaal waar het terechtkomt. Een aftermovie kijkt nu eenmaal anders dan een reel.",
+    lead: "We maken aftermovies, bedrijfsvideo's en content voor social media. We denken mee, draaien efficiënt op locatie en leveren video's die passen bij jouw doel en doelgroep.",
     items: [
       {
         name: "Aftermovie",
         summary: "Je hele dag terug in twee minuten",
-        body: "De sfeer van je dag terug in een minuut of twee. We draaien mee tijdens het programma en monteren op muziek, tot iets wat bezoekers uit zichzelf doorsturen en waarmee je de editie erna alvast aankondigt.",
+        // De eerste zin is van de klant: hij noemt het probleem voordat de dienst komt.
+        body: "Een evenement vergt maanden voorbereiding en is zo voorbij zodra de laatste gast vertrekt. Met een aftermovie houd je de beleving levend: we draaien mee tijdens het programma en monteren op muziek, tot iets wat bezoekers uit zichzelf doorsturen en waarmee je de editie erna alvast aankondigt.",
         examples: ["Festival en evenement", "Congres en beurs", "Sportdag"],
         thumb: {
           src: "/media/video/golazo-aftermovie-poster.jpg",
@@ -208,7 +211,7 @@ export const services: readonly Service[] = [
       {
         name: "Dronebeeld",
         summary: "Locatie en schaal vanuit de lucht",
-        body: "Laten zien hoe groot het terrein is, hoe vol het plein stond of waar het gebouw precies ligt. Meestal een laag binnen een grotere video, soms is het luchtbeeld het hele verhaal.",
+        body: "Laten zien hoe groot het terrein is, hoe vol het plein stond of waar het gebouw precies ligt. Meestal een laag binnen een grotere video, soms is het luchtbeeld het hele verhaal. Gevlogen door een gecertificeerde dronepiloot, volgens de geldende regels.",
         examples: ["Terrein en gebouw", "Overzicht van een event", "Landschap en locatie"],
         thumb: {
           src: "/media/cases/jijbenm-ring-van-boven.webp",

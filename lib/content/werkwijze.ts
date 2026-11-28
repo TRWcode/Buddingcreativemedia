@@ -22,30 +22,37 @@ export const werkwijzeIntro: SectionIntro & { readonly titleLines: readonly stri
   title: "Beeld dat blijft hangen",
   /** Laatste regel krijgt de accentkleur. */
   titleLines: ["Beeld dat", "blijft", "hangen"],
+  // De eigen tekst van de klant, van de oude homepage. Die zegt waarom je met
+  // ons werkt; een zin die aankondigt dat er stappen volgen zegt niets.
   description:
-    "Hieronder staat hoe een opdracht loopt: van de eerste vraag tot het moment dat de beelden bij je binnenkomen.",
+    "Bij Budding Creative Media hechten we veel waarde aan een fijne samenwerking, en dat zie je terug in het resultaat. We geloven in creativiteit, duidelijke communicatie en werk dat echt impact maakt, met plezier en betrokkenheid.",
 };
 
+/**
+ * De drie koppen en de teksten bij één en drie zijn die van de klant zelf.
+ *
+ * Bij "Helder en prettig contact" stond op de oude site per ongeluk de tekst
+ * over onopvallend werken op locatie (gekopieerd van eventfotografie). Daarom
+ * is hier de kop gehouden en de tekst gerepareerd, en niet andersom: snel en
+ * prettig schakelen is precies wat klanten in hun reviews het vaakst noemen.
+ */
 export const processSteps: readonly ProcessStep[] = [
   {
     id: "focus",
-    title: "Eerst het doel",
+    title: "Creatief met focus",
     description:
-      "We vragen waar het beeld voor is voordat de camera uit de tas komt. Dat bepaalt de shotlijst, en het scheelt je een tweede shoot.",
+      "We denken creatief mee in beeld én boodschap, zodat elk resultaat echt werkt voor jouw doel.",
   },
   {
-    id: "locatie",
-    // Heette "Helder & prettig contact", terwijl de tekst eronder over
-    // onopvallend werken op locatie ging. De kop dekt nu de tekst; het contact
-    // is naar de derde stap verhuisd, waar het thuishoort.
-    title: "Onopvallend aanwezig",
+    id: "contact",
+    title: "Helder en prettig contact",
     description:
-      "We bewegen ons rustig door de locatie, vangen de sfeer en missen de momenten niet die er echt toe doen. Jij hoeft niets te regisseren.",
+      "Je hebt één aanspreekpunt en weet vooraf wat je krijgt. Korte lijnen, geen jargon en snel schakelen.",
   },
   {
     id: "plezier",
-    title: "Eén aanspreekpunt",
+    title: "Betrokken en met plezier",
     description:
-      "Je praat met dezelfde persoon als die op de dag achter de camera staat. Korte lijnen, geen jargon, en vooraf duidelijk wat je krijgt.",
+      "We zijn persoonlijk betrokken, houden van ons vak en werken graag samen aan iets moois.",
   },
 ];

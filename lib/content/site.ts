@@ -6,7 +6,9 @@ import type { CtaLink, ImageAsset, NavLink } from "./types";
  * half ingevuld nummer is erger dan geen nummer: dat is een klikbare link die
  * nergens uitkomt, en de bezoeker merkt dat pas nadat hij belt.
  */
-const phone: string | null = null;
+// Het nummer dat de klant zelf op buddingcreativemedia.nl publiceert. In
+// internationale notatie, want de WhatsApp-link hieronder heeft de landcode nodig.
+const phone: string | null = "+31 6 24200231";
 
 interface Site {
   readonly name: string;

@@ -17,7 +17,7 @@ import type { Testimonial } from "@/lib/content/overons";
  * de sterkste inhoud van deze pagina ook het gewicht van een voetnoot. Wat
  * iemand over je zegt is op een over-ons-pagina overtuigender dan wat je zelf
  * schrijft, en dat mag je zien. De eerste staat nu op de paginakleur in de
- * display-letter, zonder kader eromheen; de andere twee blijven kaarten.
+ * display-letter, zonder kader eromheen; de rest blijven kaarten.
  *
  * Welke er groot staat is de eerste in de lijst en niet een aparte vlag in de
  * content: één plek om de volgorde te bepalen is genoeg, en een tweede veld
@@ -76,9 +76,20 @@ export function Testimonials() {
             verschillen sterk in lengte; de kaarten worden even hoog en het
             onderschrift staat onderaan vastgezet, zodat de namen op één lijn
             staan en het verschil als witruimte leest in plaats van als rommel. */}
+        {/* Bij een oneven aantal kaarten neemt de laatste de volle breedte, in
+            plaats van alleen in de linkerkolom te blijven staan met een gat
+            ernaast. */}
         <Stagger as="ul" className="grid items-stretch gap-[1.375rem] stack:grid-cols-2">
-          {rest.map((item) => (
-            <StaggerItem key={item.id} as="li" className="h-full">
+          {rest.map((item, index) => (
+            <StaggerItem
+              key={item.id}
+              as="li"
+              className={
+                rest.length % 2 === 1 && index === rest.length - 1
+                  ? "h-full stack:col-span-2"
+                  : "h-full"
+              }
+            >
               <QuoteCard item={item} />
             </StaggerItem>
           ))}

@@ -33,8 +33,10 @@ export default function PortfolioPage() {
           delay={0.8}
           className="mt-8 max-w-[32rem] text-[1.08rem] leading-[1.6] text-muted"
         >
-          Werk uit alle hoeken van het vak: bedrijven, events, portretten, concepten en drone. Kies
-          eerst foto of video, daarna de categorie die je zoekt.
+          {/* De eerste zin is van de klant, van het oude portfolio. */}
+          Beeld maken is voor ons de kunst van het vertellen. Hier zie je een selectie van ons werk,
+          van bedrijfsreportages en portretten tot concepten en events. Kies eerst foto of video,
+          daarna de categorie die je zoekt.
         </Reveal>
       </Container>
 

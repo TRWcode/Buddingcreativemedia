@@ -21,11 +21,23 @@ export const overOnsPage = {
   werkwijzeHeading: ["Van eerste", "vraag tot", "oplevering"],
 } as const;
 
+/**
+ * Het verhaal komt van de oude over-ons-pagina van de klant, op een paar
+ * zinnen na bijna woordelijk. Het is de persoonlijkste tekst die er is, en op
+ * deze pagina wil een bezoeker juist weten wie het werk maakt.
+ *
+ * Eén zin is bewust anders. Op de oude site stond dat Erwin "een team van
+ * talentvolle creatieven om zich heen verzameld" heeft, terwijl het team op
+ * dezelfde pagina alleen uit hem bestond. Hier staat wat de klant zelf onder
+ * "Onze filosofie" schreef: hij werkt met vaste specialisten. Of het "bureau"
+ * of "Erwin met een netwerk" wordt, ligt nog bij de klant.
+ */
 export const story = {
   heading: "Wie we zijn",
   paragraphs: [
-    "Budding Creative Media zit in Almere en werkt door het hele land — overal waar iets gebeurt dat vastgelegd moet worden. Fotografie en video, voor merken, bedrijven en organisaties.",
-    "Het werk loopt uiteen. Een congres van de opbouw tot de borrel, een teamportret waar iedereen zich prettig bij voelt, een aftermovie waarmee je de volgende editie alvast aankondigt.",
+    "Budding Creative Media maakt fotografie, video en visuele verhalen, vanuit Almere en door het hele land. Van eventregistraties en portretten tot bedrijfscontent zoals promotievideo's, reels en aftermovies. Onze kracht ligt in sterke communicatie, creativiteit en het vermogen om mensen op hun gemak te stellen.",
+    "Achter Budding Creative Media staat Erwin Budding, fotograaf en videomaker. Zijn reis begon in 2007 tijdens een backpackavontuur door Azië, waar hij met een eenvoudige camera de magie van zijn reis probeerde vast te leggen. De foto's lieten niet zien wat hij écht had gezien, en dus verdiepte hij zich in fotografie. Wat begon als een persoonlijke ontdekkingstocht, groeide uit tot zijn vak.",
+    "Erwin werkt samen met vaste specialisten, zoals een animator, een creative designer, een websitebouwer en andere foto- en videografen. Zo kunnen we snel schakelen en ook grotere opdrachten aan. Naast zijn werk is Erwin vader van twee dochters, die hem elke dag inspireren.",
     "Daarnaast organiseren we een paar keer per jaar zelf iets: een workshop, een cursus of een portretdag. Wil je ons eerst aan het werk zien voordat je iets laat maken, dan is dat een goede plek om te beginnen.",
   ],
 } as const;
@@ -115,6 +127,15 @@ export interface Testimonial {
  * mensen woorden in de mond. Aanpassen mag alleen als de klant dat zelf zegt.
  */
 export const testimonials: readonly Testimonial[] = [
+  // Aldo staat vooraan en dus groot: het is de enige reactie die portretten,
+  // persfoto's én evenementen noemt, en hij is kort genoeg voor de grote letter.
+  {
+    id: "aldo",
+    quote:
+      "Ik werk graag samen met Erwin voor alle fotografie rondom Kunstmuseum M. Erg tevreden over zijn werk, zowel portretten als persfoto's en evenementverslaglegging. Naast kwaliteit van werk een prettig persoon om snel mee te schakelen.",
+    name: "Aldo",
+    role: "Jij Bent M",
+  },
   {
     id: "ruud",
     quote:

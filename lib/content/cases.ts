@@ -87,7 +87,9 @@ export interface CaseStudy {
 export const casesIntro: SectionIntro = {
   eyebrow: "Uitgelicht werk",
   title: "Onze Cases",
-  description: "Een paar opdrachten van dichtbij: wat er gevraagd werd, wat we maakten en wat het opleverde.",
+  // Naar de tekst van de klant op de oude casespagina ("Van vraag tot visueel resultaat").
+  description:
+    "Van campagnes tot eventregistraties: per opdracht lees je wat de vraag was, welke keuzes we maakten en hoe we samen tot het resultaat kwamen.",
 };
 
 /**
