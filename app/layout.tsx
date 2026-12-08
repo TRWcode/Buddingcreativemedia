@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Cursor } from "@/components/layout/Cursor";
+import { ImageGuard } from "@/components/layout/ImageGuard";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MotionProvider } from "@/components/layout/MotionProvider";
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
         <MotionProvider>
           <SmoothScroll />
+          <ImageGuard />
           <a
             href="#top"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-1010 focus:rounded-pill focus:bg-brand focus:px-5 focus:py-3 focus:font-bold focus:text-white"
