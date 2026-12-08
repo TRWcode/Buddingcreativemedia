@@ -130,11 +130,13 @@ export function ServiceShowroom() {
                       aria-controls={`paneel-${service.id}`}
                       onClick={() => selectService(service)}
                       className={cn(
-                        "inline-flex flex-1 items-center justify-center gap-2 rounded-pill px-3 py-2.5 font-display text-[0.78rem] font-semibold uppercase tracking-label transition-colors duration-base ease-interact stack:flex-none stack:gap-2.5 stack:px-5 stack:text-[0.9rem]",
+                        "inline-flex flex-1 items-center justify-center gap-2 rounded-pill px-3 py-2.5 font-display text-[0.78rem] font-semibold uppercase tracking-[0.1em] min-[380px]:tracking-label transition-colors duration-base ease-interact stack:flex-none stack:gap-2.5 stack:px-5 stack:text-[0.9rem]",
                         selected ? "bg-brand text-white" : "text-muted hover:text-bone",
                       )}
                     >
-                      <Icon className="size-[1.05rem] shrink-0" />
+                      {/* Onder 380px valt het icoon weg: anders past "Videografie" niet
+                          meer in de helft van een telefoon van 320px. */}
+                      <Icon className="hidden size-[1.05rem] shrink-0 min-[380px]:block" />
                       {service.title}
                     </button>
                   );
@@ -179,10 +181,14 @@ export function ServiceShowroom() {
                               )}
                             />
 
-                            <span className="flex min-w-0 flex-1 flex-col gap-1 stack:flex-row stack:items-baseline stack:gap-4">
+                            {/* Naam en samenvatting naast elkaar waar er ruimte is. Tussen de
+                                nav-breedte en xl deelt de lijst het scherm met
+                                de vitrine, en dan past de samenvatting er niet
+                                meer naast: daar staan ze onder elkaar. */}
+                            <span className="flex min-w-0 flex-1 flex-col gap-1 stack:flex-row stack:items-baseline stack:gap-4 nav:flex-col nav:items-start nav:gap-1 xl:flex-row xl:items-baseline xl:gap-4">
                               <span
                                 className={cn(
-                                  "font-display text-[clamp(1.15rem,1.7vw,1.4rem)] font-semibold uppercase tracking-title transition-colors duration-fast stack:w-[16.5rem] stack:shrink-0",
+                                  "font-display text-[clamp(1.15rem,1.7vw,1.4rem)] font-semibold uppercase tracking-title transition-colors duration-fast stack:w-[16.5rem] stack:shrink-0 nav:w-auto xl:w-[16.5rem]",
                                   isActive ? "text-brand" : "group-hover:text-brand",
                                 )}
                               >
@@ -217,7 +223,7 @@ export function ServiceShowroom() {
                                 width={item.thumb.width}
                                 height={item.thumb.height}
                                 sizes="100vw"
-                                className="aspect-[3/2] w-full object-cover"
+                                className="aspect-[3/2] w-full object-cover stack:aspect-[16/9]"
                               />
                             </div>
                             <ServiceText item={item} />
