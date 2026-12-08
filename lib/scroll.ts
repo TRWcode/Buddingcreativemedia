@@ -79,6 +79,25 @@ export function unlockScroll() {
  * de pagina, en in hetzelfde tempo als een sprong van één sectie wordt dat een
  * schietstoel — je verliest dan volledig waar je vandaan kwam.
  */
+/**
+ * Schuift de pagina direct een stuk op, zonder animatie.
+ *
+ * Voor een uitklaplijst: klapt er boven de regel waar je op tikte iets dicht,
+ * dan schuift die regel omhoog onder je vinger weg. Met deze correctie blijft
+ * hij staan waar hij stond. Via Lenis als die draait, anders loopt Lenis' eigen
+ * boekhouding achter en springt de pagina bij de volgende scroll terug.
+ */
+export function scrollByImmediate(delta: number) {
+  if (delta === 0) return;
+
+  if (lenis) {
+    lenis.scrollTo(lenis.scroll + delta, { immediate: true, force: true });
+    return;
+  }
+
+  window.scrollBy({ top: delta, behavior: "auto" });
+}
+
 export function scrollToTop(options: { immediate?: boolean } = {}) {
   if (lenis) {
     lenis.resize();
