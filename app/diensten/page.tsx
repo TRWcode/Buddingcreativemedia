@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ContactCta } from "@/components/sections/ContactCta";
-import { ServiceExplorer } from "@/components/sections/ServiceExplorer";
-import { ServicesHero } from "@/components/sections/ServicesHero";
+import { ServiceShowroom } from "@/components/sections/ServiceShowroom";
 import { servicesPage } from "@/lib/content/services";
 import { dienstenHref } from "@/lib/content/site";
 
@@ -12,14 +11,13 @@ export const metadata: Metadata = {
 };
 
 /**
- * Kop met beeld, dan het hele aanbod in één blok, dan het contactblok. Elke
- * tekst staat één keer op de pagina; zie `ServiceExplorer` voor waarom.
+ * Het hele aanbod op één scherm, dan het contactblok. Zie `ServiceShowroom`
+ * voor waarom de pagina niet langer is.
  */
 export default function DienstenPage() {
   return (
     <>
-      <ServicesHero />
-      <ServiceExplorer />
+      <ServiceShowroom />
 
       <ContactCta />
     </>
