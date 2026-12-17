@@ -4,6 +4,7 @@ import { Clients } from "@/components/sections/Clients";
 import { ContactCta } from "@/components/sections/ContactCta";
 import { ProcessStep } from "@/components/sections/ProcessStep";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { pageIntroTop } from "@/components/layout/PageIntro";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { MaskedLines } from "@/components/ui/MaskedLines";
@@ -70,7 +71,7 @@ export default function OverOnsPage() {
 
   return (
     <>
-      <Container as="section" id="top" className="pb-section-sm pt-[clamp(8rem,20vh,11rem)]">
+      <Container as="section" id="top" className={`pb-section-sm ${pageIntroTop}`}>
         {/* Beeld naast de kop, en niet eronder. Dit is de pagina waarop iemand
             wil weten wie dit maakt; dan hoort er op het eerste scherm werk te
             staan en niet alleen een belofte. Eén groot staand beeld — de

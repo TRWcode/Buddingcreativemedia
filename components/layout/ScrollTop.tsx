@@ -18,6 +18,10 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
  * onder je zit, en dat is precies de vraag die je stelt op het moment dat je
  * overweegt terug te gaan. Een kale pijl zegt alleen "omhoog".
  *
+ * Niet op een telefoon. Daar lag hij op elke pagina over tekst, knoppen en
+ * bijschriften, en heeft het systeem zelf al een snelle weg naar boven (tik op
+ * de statusbalk). Vanaf tabletbreedte is er naast de inhoud ruimte voor.
+ *
  * De knop verschijnt pas voorbij een scherm scrollen. Daarboven is de kop nog
  * in beeld en zou hij alleen maar over de hero liggen.
  *
@@ -70,7 +74,7 @@ export function ScrollTop() {
           transition={transition.base}
           className={
             "group/top fixed bottom-[clamp(1.25rem,3vw,2.25rem)] right-[clamp(1.25rem,3vw,2.25rem)] z-900 " +
-            "flex size-[3.25rem] items-center justify-center rounded-full " +
+            "hidden size-[3.25rem] items-center stack:flex justify-center rounded-full " +
             "border border-hairline-strong bg-ink/80 text-bone backdrop-blur-[10px] " +
             "transition-[background-color,border-color,color] duration-base ease-interact " +
             "hover:border-brand hover:bg-brand hover:text-white print:hidden"

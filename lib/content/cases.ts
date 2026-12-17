@@ -101,17 +101,19 @@ export const casesIntro: SectionIntro = {
  * Deze lijst bevat ook wat nog niet af is. Exporteer hem niet: alles buiten dit
  * bestand hoort met `caseStudies` te werken, en die laat de drafts weg.
  *
- * ⚠️ VERZONNEN TEKST STAAT LIVE — `aeres-vakmanschapsroute` en
- * `jijbenm-breach-festival`.
+ * ⚠️ DRAFT TOT DE TEKST KLOPT — `aeres-vakmanschapsroute`,
+ * `jijbenm-breach-festival` en `golazo`.
  *
- * Bij die twee is met de klant niet gesproken over wat de vraag was, hoe het is
+ * Bij die drie is met de klant niet gesproken over wat de vraag was, hoe het is
  * aangepakt of wat het heeft opgeleverd. Dat is ingevuld op wat aannemelijk
- * klinkt, zodat te zien was hoe de pagina eruitkomt, en daarna op verzoek
- * opengezet. Alleen de video's, de klantnamen en de titels zijn echt.
+ * klinkt, zodat te zien was hoe de pagina eruitkomt. Alleen de video's, de
+ * klantnamen en de titels zijn echt. Bij Golazo passen tekst ("marathon") en
+ * beeld (een urban-sportsdag) bovendien niet bij elkaar.
  *
- * Er staan dus claims over twee bestaande organisaties op de site die niemand
- * daar heeft bevestigd. Dat is een openstaande taak, geen afgeronde content.
- * Per case moet nog:
+ * Gemeente Almere, Jij Bent M (reels) en Althio dragen de tekst van de
+ * casepagina's op Erwins eigen site; dat waren ook de drie cases daar.
+ *
+ * Per draft moet nog:
  *
  * - jaartal en locatie controleren
  * - `summary`, `lead` en de drie hoofdstukken herschrijven naar wat er gebeurd is
@@ -120,11 +122,12 @@ export const casesIntro: SectionIntro = {
  *   videoposter uit de YouTube-thumbnail; de andere cases hebben er drie tot
  *   vijf en dat verschil zie je meteen.
  *
- * Moet het van de site af voordat de tekst klopt: `draft: true` bovenin de case
- * en hij verdwijnt overal tegelijk.
+ * Klopt het? Haal `draft: true` bovenin de case weg en hij staat overal tegelijk.
  */
 const allCaseStudies: readonly CaseStudy[] = [
   {
+    // Van de site tot de tekst klopt: vraag, aanpak en resultaat zijn ingevuld, niet met Aeres nagelopen.
+    draft: true,
     slug: "aeres-vakmanschapsroute",
     title: "Vakmanschapsroute",
     titleLines: ["Vakmanschaps", "route"],
@@ -198,30 +201,33 @@ const allCaseStudies: readonly CaseStudy[] = [
     title: "Onderneming van het Jaar",
     titleLines: ["Onderneming", "van het Jaar"],
     client: "Gemeente Almere",
-    disciplines: ["Fotografie", "Event"],
+    // De tekst hieronder komt van de casepagina op Erwins eigen site, licht
+    // ingekort. De versie die hier eerder stond (een avond, event-coverage)
+    // was ingevuld en sprak die tegen.
+    disciplines: ["Fotografie", "Campagne"],
     year: "2025",
     location: "Almere",
     summary:
-      "Een volledige beeldcampagne rond de verkiezing tot Onderneming van het Jaar, van event-coverage tot portretten.",
-    lead: "Een avond die om herkenning draait: genomineerden, hun mensen en het moment waarop de winnaar bekend wordt. Dat vraagt om beeld dat de sfeer vasthoudt zonder de avond te onderbreken.",
+      "De volledige campagnefotografie rond de verkiezing: portretten en groepsfoto's van de deelnemers, van online tot billboards door de stad.",
+    lead: "Hoe breng je ondernemers en hun verhalen krachtig en herkenbaar in beeld? Voor de verkiezing tot Onderneming van het Jaar verzorgden we de volledige campagnefotografie, met één visuele lijn van social media tot billboards door de stad.",
     chapters: [
       {
         id: "vraag",
         heading: "De vraag",
-        body: "Gemeente Almere zocht beeld dat de verkiezing in volle breedte vastlegt: de aanloop, de zaal, de sprekers en de uitreiking zelf. Bruikbaar voor pers en social, maar ook voor de eigen kanalen in de maanden erna.",
+        body: "Hoe brengen we de ondernemers en hun verhalen op een krachtige en herkenbare manier in beeld? De campagne moest professioneel ogen, een duidelijke visuele lijn hebben en breed inzetbaar zijn, van online communicatie tot drukwerk en billboards door de stad.",
       },
       {
         id: "aanpak",
         heading: "Onze aanpak",
-        body: "We liepen de avond mee met een vast draaiboek voor de vaste momenten en ruimte voor alles daaromheen. Onopvallend werken, met natuurlijk licht waar het kon, zodat genomineerden zich niet gefotografeerd voelden maar gewoon hun avond hadden.",
+        body: "Wij verzorgden de volledige campagnefotografie: van persoonlijke portretten van de deelnemers tot groepsfoto's die de kracht en verbondenheid van het Almeerse ondernemerschap laten zien. In de voorbereiding stemden we stijl, uitstraling en toepassingen zorgvuldig af, zodat alle beelden consistent zijn en geschikt voor verschillende formaten en kanalen.",
       },
       {
         id: "resultaat",
         heading: "Het resultaat",
-        body: "Een complete set beelden waarmee de gemeente direct na afloop naar buiten kon: sfeerbeeld uit de zaal, portretten van de winnaars en de uitreiking zelf. Rustig geregisseerd, met impact als resultaat.",
+        body: "Een sterke en herkenbare beeldcampagne die zichtbaar was in heel Almere. De fotografie werd ingezet voor online middelen, social media, drukwerk en outdoor. Beelden die niet alleen informeren, maar ook trots, verbinding en ondernemerschap uitstralen.",
       },
     ],
-    deliverables: ["Event-coverage", "Portretten", "Persbeeld", "Social content"],
+    deliverables: ["Campagnefotografie", "Portretten", "Groepsfoto's", "Beeld voor print en outdoor"],
     hero: {
       src: "/media/cases/spotlight-onderneming-van-het-jaar.jpg",
       alt: "Winnaars bekijken de gouden award tijdens de uitreiking",
@@ -275,6 +281,8 @@ const allCaseStudies: readonly CaseStudy[] = [
 
   /* Tweede opdracht voor Jij Bent M, los van de promo-reelscase verderop. */
   {
+    // Van de site tot de tekst klopt: vraag, aanpak en resultaat zijn ingevuld, niet met Jij Bent M nagelopen.
+    draft: true,
     slug: "jijbenm-breach-festival",
     title: "Breach Festival",
     titleLines: ["Breach", "Festival"],
@@ -383,18 +391,6 @@ const allCaseStudies: readonly CaseStudy[] = [
       width: 1600,
       height: 1067,
     },
-    video: {
-      src: "/media/video/jijbenm-reel-voorbeeld.mp4",
-      isPlaceholder: true,
-      poster: {
-        src: "/media/video/jijbenm-reel-poster.jpg",
-        alt: "Dronefoto van het park met het kunstwerk en de skyline van Almere",
-        width: 1152,
-        height: 648,
-      },
-      label: "Promo reel",
-      caption: "Dronebeeld en montage uit de reeks reels rond de exposities.",
-    },
     gallery: [
       {
         span: "full",
@@ -428,6 +424,8 @@ const allCaseStudies: readonly CaseStudy[] = [
   },
 
   {
+    // Van de site tot de tekst klopt: de tekst gaat over een marathon, de beelden over een urban-sportsdag. Stond niet op de oude site.
+    draft: true,
     slug: "golazo",
     title: "Marathon Aftermovie",
     titleLines: ["Marathon", "Aftermovie"],
@@ -514,33 +512,35 @@ const allCaseStudies: readonly CaseStudy[] = [
 
   {
     slug: "althio",
-    title: "Studio Portretsessie",
-    titleLines: ["Studio", "Portretsessie"],
+    // Titel en tekst van de casepagina op Erwins eigen site. De versie die hier
+    // eerder stond (studio, "lef in het licht") was ingevuld.
+    title: "Portretten medewerkers",
+    titleLines: ["Portretten", "medewerkers"],
     client: "Althio",
-    disciplines: ["Fotografie", "Studio"],
+    disciplines: ["Fotografie", "Portret"],
     year: "2024",
     location: "Almere",
     summary:
-      "Een portretserie met karakter: strak licht, een duidelijke lijn en ruimte voor eigenheid.",
-    lead: "Zakelijke portretten die niet als zakelijke portretten aanvoelen. Althio wilde beeld waarin de mensen achter het merk herkenbaar blijven, met lef in het licht en rust in de compositie.",
+      "Zo'n tachtig medewerkers en externe collega's in twee dagen geportretteerd, in een mobiele studio op kantoor.",
+    lead: "Althio zocht professionele en consistente portretten van alle medewerkers en externe collega's, zo'n tachtig mensen. We bouwden een mobiele studio in de boardroom en fotografeerden iedereen in twee dagen, met één herkenbare uitstraling.",
     chapters: [
       {
         id: "vraag",
         heading: "De vraag",
-        body: "Een portretserie die op de site, op social en in presentaties naast elkaar kan staan zonder uit de toon te vallen. Eén visuele lijn, maar met genoeg variatie om niet als pasfoto's te lezen.",
+        body: "Althio zocht professionele en consistente portretten van alle medewerkers en externe collega's, in totaal circa tachtig personen. De beelden moesten geschikt zijn voor intern gebruik (het smoelenboek), de website en andere communicatie-uitingen, met één herkenbare uitstraling.",
       },
       {
         id: "aanpak",
         heading: "Onze aanpak",
-        body: "We bouwden een setup met sterk gericht licht en werkten per persoon een paar houdingen af, van neutraal tot uitgesproken. Door de achtergrond en het licht gelijk te houden en alleen de pose te variëren, blijft de serie samenhangend.",
+        body: "We richtten een mobiele fotostudio in binnen de boardroom op kantoor. Twee volle dagen maakten we portretten in een strak schema, met toch genoeg ruimte en aandacht voor iedere persoon. Door een ontspannen setting konden mensen zichzelf zijn voor de camera, en na elke sessie kozen we samen ter plekke de beste foto.",
       },
       {
         id: "resultaat",
         heading: "Het resultaat",
-        body: "Een set portretten die als serie werkt en los van elkaar net zo goed staat. Direct inzetbaar voor de website, social en presentaties, en makkelijk aan te vullen zodra er nieuwe gezichten bijkomen.",
+        body: "Een complete en uniforme portretreeks waarin alle medewerkers en externe collega's herkenbaar en professioneel zijn vastgelegd. Een consistente uitstraling binnen de organisatie, en een stevige basis voor zowel interne communicatie als de website en presentaties.",
       },
     ],
-    deliverables: ["Studio-setup", "Portretserie", "Retouche", "Social-varianten"],
+    deliverables: ["Mobiele studio op kantoor", "Twee fotodagen", "Circa 80 portretten", "Selectie ter plekke"],
     hero: {
       src: "/media/cases/studio-portretsessie.jpg",
       alt: "Portret van een springende man in een gang met warm goudkleurig licht",

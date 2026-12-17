@@ -85,7 +85,16 @@ export function PortfolioGrid() {
 
   return (
     <>
-      <div role="group" aria-label="Discipline" className="flex flex-wrap justify-center gap-3">
+      {/* Eén werkbalk in plaats van twee gecentreerde rijen onder elkaar: links
+          het medium als schakelaar, rechts de categorieën. Op een telefoon
+          staan ze onder elkaar en veegt de categorierij horizontaal, zodat het
+          werk na één regel filters begint en niet na drie. */}
+      <div className="flex flex-col gap-5 border-b border-hairline pb-5 nav:flex-row nav:items-center nav:justify-between nav:gap-10">
+      <div
+        role="group"
+        aria-label="Discipline"
+        className="grid shrink-0 grid-cols-2 rounded-pill border border-hairline p-1 stack:inline-grid stack:self-start nav:self-auto"
+      >
         {MEDIA.map((option) => {
           const active = option.id === medium;
           return (
@@ -95,7 +104,7 @@ export function PortfolioGrid() {
               aria-pressed={active}
               onClick={() => pickMedium(option.id)}
               className={cn(
-                "rounded-pill px-8 py-3.5 font-display text-[1.05rem] font-semibold tracking-title",
+                "min-h-11 rounded-pill px-6 font-display text-[0.95rem] font-semibold tracking-title",
                 "transition-colors duration-base ease-interact",
                 active
                   ? "bg-brand text-white shadow-glow"
@@ -112,7 +121,12 @@ export function PortfolioGrid() {
         <div
           role="group"
           aria-label="Categorie"
-          className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3.5"
+          className={cn(
+            "-mx-gutter flex gap-x-7 overflow-x-auto px-gutter [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            // Zachte rand rechts: zo zie je dat de rij doorloopt.
+            "[mask-image:linear-gradient(to_right,black_82%,transparent)]",
+            "nav:mx-0 nav:flex-wrap nav:justify-end nav:gap-y-3 nav:overflow-visible nav:px-0 nav:[mask-image:none]",
+          )}
         >
           <FilterButton active={category === undefined} onClick={() => setCategory(undefined)}>
             Alles
@@ -131,13 +145,14 @@ export function PortfolioGrid() {
           ))}
         </div>
       ) : null}
+      </div>
 
       {items.length > 0 ? (
         /* De key laat de kolommen opnieuw opbouwen bij een filterwissel, zodat
            de beelden invaden in plaats van te verspringen. */
         <div
           key={`${medium}-${category ?? "all"}`}
-          className="mt-[clamp(2.5rem,6vh,4rem)] animate-fade-in columns-1 gap-[clamp(0.875rem,2vw,1.375rem)] stack:columns-2 nav:columns-3"
+          className="mt-[clamp(1.5rem,4vh,2.5rem)] animate-fade-in columns-1 gap-[clamp(0.875rem,2vw,1.375rem)] stack:columns-2 nav:columns-3"
         >
           {items.map((item, index) => (
             <PortfolioTile key={item.id} item={item} priority={index < 3} />
@@ -167,7 +182,7 @@ function FilterButton({
       className={cn(
         // py met negatieve marge: het tikdoel wordt ruim 40px hoog terwijl de rij
         // even hoog blijft. Op een telefoon was dit 25px en dus lastig te raken.
-        "-mx-2 -my-2.5 px-2 py-2.5 text-[0.95rem] font-medium transition-colors duration-fast ease-interact",
+        "-mx-2 shrink-0 whitespace-nowrap px-2 py-2.5 nav:-my-2.5 text-[0.95rem] font-medium transition-colors duration-fast ease-interact",
         active ? "text-brand" : "text-muted hover:text-bone focus-visible:text-bone",
       )}
     >

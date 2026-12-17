@@ -4,14 +4,12 @@ import { EventHighlight } from "@/components/events/EventHighlight";
 import { EventUpcoming } from "@/components/events/EventUpcoming";
 import { ContactCta } from "@/components/sections/ContactCta";
 import { Button } from "@/components/ui/Button";
+import { PageIntro, pageIntroTop } from "@/components/layout/PageIntro";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Magnetic } from "@/components/ui/Magnetic";
-import { MaskedLines } from "@/components/ui/MaskedLines";
 import { Reveal } from "@/components/ui/Reveal";
 import { Stagger, StaggerItem } from "@/components/ui/Stagger";
 import { eventNotifyHref, eventsHref, eventsPage, splitEvents } from "@/lib/content/events";
-import { fadeIn } from "@/lib/motion";
 
 export const metadata: Metadata = {
   title: eventsPage.metaTitle,
@@ -49,29 +47,15 @@ export default function EventsPage() {
 
   return (
     <>
-      <Container id="top" className="pb-section pt-[clamp(8rem,20vh,11rem)]">
-        <header className="mb-section-sm max-w-[42rem]">
-          <Reveal trigger="mount" variants={fadeIn} className="mb-6">
-            <Eyebrow>{eventsPage.eyebrow}</Eyebrow>
-          </Reveal>
-
-          <h1 className="font-display text-[clamp(2.5rem,9vw,5.75rem)] font-bold uppercase leading-[0.92] tracking-headline">
-            <MaskedLines
-              lines={[{ text: eventsPage.heading[0] }, { text: eventsPage.heading[1], accent: true }]}
-              delay={0.15}
-            />
-          </h1>
-
-          <Reveal
-            as="p"
-            trigger="mount"
-            variants={fadeIn}
-            delay={0.8}
-            className="mt-8 text-[1.08rem] leading-[1.7] text-muted"
-          >
-            {eventsPage.intro}
-          </Reveal>
-        </header>
+      <Container id="top" className={`pb-section ${pageIntroTop}`}>
+        <div className="mb-[clamp(2.5rem,6vh,4rem)]">
+          <PageIntro
+            eyebrow={eventsPage.eyebrow}
+            lines={eventsPage.heading}
+            intro={eventsPage.intro}
+            size="long"
+          />
+        </div>
 
         <section aria-labelledby="open" className="mb-section-sm">
           <BlockHeading id="open">{eventsPage.openHeading}</BlockHeading>

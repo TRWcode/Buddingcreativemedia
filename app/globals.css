@@ -125,7 +125,10 @@
      dichtlopend naar de paginakleur toe. */
   --hero-overlay: linear-gradient(
     180deg,
-    rgb(11 11 13 / 0.68) 0%,
+    /* Bovenste strook donkerder: daar staat het logo, en het rode "Budding"
+       viel op een telefoon weg tegen de witte ballonnen. */
+    rgb(11 11 13 / 0.82) 0%,
+    rgb(11 11 13 / 0.55) 11%,
     rgb(11 11 13 / 0.28) 26%,
     rgb(11 11 13 / 0.34) 48%,
     rgb(11 11 13 / 0.84) 80%,

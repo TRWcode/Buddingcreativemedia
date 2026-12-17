@@ -1,8 +1,5 @@
+import { PageIntro, pageIntroTop } from "@/components/layout/PageIntro";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { MaskedLines } from "@/components/ui/MaskedLines";
-import { Reveal } from "@/components/ui/Reveal";
-import { fadeIn } from "@/lib/motion";
 import type { LegalArticle, LegalBlock, LegalDocument } from "@/lib/content/legal";
 
 const dutchDate = new Intl.DateTimeFormat("nl-NL", {
@@ -104,32 +101,10 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
   return (
     // In print valt de vaste header weg, en daarmee ook de reden voor de ruimte
     // die eronder was vrijgehouden.
-    <Container as="article" id="top" className="pb-section pt-[clamp(8rem,20vh,11rem)] print:pt-0">
-      <header className="mb-section-sm max-w-[46rem]">
-        <Reveal trigger="mount" variants={fadeIn} className="mb-6">
-          <Eyebrow>{doc.eyebrow}</Eyebrow>
-        </Reveal>
-
-        {/* De regels zitten in een masker met `overflow: hidden` en kunnen dus
-            niet afbreken; wat niet past wordt afgekapt. "voorwaarden" liep op
-            320px 37px buiten het kader, vandaar de lagere ondergrens. */}
-        <h1 className="font-display text-[clamp(1.9rem,8.5vw,5.5rem)] font-bold uppercase leading-[0.92] tracking-headline">
-          <MaskedLines
-            lines={[{ text: doc.heading[0] }, { text: doc.heading[1], accent: true }]}
-            delay={0.15}
-          />
-        </h1>
-
-        <Reveal
-          as="p"
-          trigger="mount"
-          variants={fadeIn}
-          delay={0.8}
-          className="mt-8 text-[1.08rem] leading-[1.7] text-muted"
-        >
-          {doc.intro}
-        </Reveal>
-      </header>
+    <Container as="article" id="top" className={`pb-section ${pageIntroTop} print:pt-0`}>
+      <div className="mb-section-sm">
+        <PageIntro eyebrow={doc.eyebrow} lines={doc.heading} intro={doc.intro} size="long" />
+      </div>
 
       <div className="grid gap-x-16 gap-y-12 nav:grid-cols-[15rem_minmax(0,1fr)] print:block">
         {/* Alleen op breedte, waar de kolom naast de tekst past. Op mobiel zou

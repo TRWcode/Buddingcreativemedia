@@ -87,7 +87,9 @@ export const navLinks: readonly NavLink[] = [
   { label: "Diensten", href: dienstenHref },
   { label: "Portfolio", href: portfolioHref },
   { label: "Cases", href: casesHref },
-  { label: "Events", href: eventsHref },
+  // Events staat er niet tussen zolang er niets op de agenda staat: een menu-item
+  // naar een lege agenda belooft iets wat er niet is. De pagina bestaat wel.
+  // Terugzetten zodra er een event gepland is (zie `events` in events.ts).
   { label: "Over Ons", href: overOnsHref },
 ];
 

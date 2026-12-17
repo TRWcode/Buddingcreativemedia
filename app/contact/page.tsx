@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import { ContactDetails } from "@/components/contact/ContactDetails";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { PageIntro, pageIntroTop } from "@/components/layout/PageIntro";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { MaskedLines } from "@/components/ui/MaskedLines";
-import { Reveal } from "@/components/ui/Reveal";
 import { contactPage } from "@/lib/content/contact";
 import { contactHref } from "@/lib/content/site";
-import { fadeIn } from "@/lib/motion";
 
 export const metadata: Metadata = {
   title: contactPage.metaTitle,
@@ -20,29 +17,10 @@ export default function ContactPage() {
     // Geen afsluitend CTA-blok onderaan deze pagina. Dat blok stuurt bezoekers
     // hierheen; wie hier al is, hoort geen knop te zien die hem naar dezelfde
     // pagina terugbrengt.
-    <Container id="top" className="pb-section pt-[clamp(8rem,20vh,11rem)]">
-      <header className="mb-section-sm max-w-[42rem]">
-        <Reveal trigger="mount" variants={fadeIn} className="mb-6">
-          <Eyebrow>{contactPage.eyebrow}</Eyebrow>
-        </Reveal>
-
-        <h1 className="font-display text-[clamp(2.75rem,11vw,6.5rem)] font-bold uppercase leading-[0.92] tracking-headline">
-          <MaskedLines
-            lines={[{ text: contactPage.heading[0] }, { text: contactPage.heading[1], accent: true }]}
-            delay={0.15}
-          />
-        </h1>
-
-        <Reveal
-          as="p"
-          trigger="mount"
-          variants={fadeIn}
-          delay={0.8}
-          className="mt-8 text-[1.08rem] leading-[1.7] text-muted"
-        >
-          {contactPage.intro}
-        </Reveal>
-      </header>
+    <Container id="top" className={`pb-section ${pageIntroTop}`}>
+      <div className="mb-[clamp(2.5rem,6vh,4rem)]">
+        <PageIntro eyebrow={contactPage.eyebrow} lines={contactPage.heading} intro={contactPage.intro} />
+      </div>
 
       <div className="grid gap-x-16 gap-y-section-sm nav:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <section aria-labelledby="formulier" className="min-w-0">

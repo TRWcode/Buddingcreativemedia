@@ -45,7 +45,7 @@ export const eventsIntro: SectionIntro = {
   eyebrow: "Nieuwste event",
   title: "Events",
   description:
-    "Workshops, cursussen en portretdagen die we zelf organiseren. Klein gehouden, en altijd met een camera in je handen of voor je neus.",
+    "Workshops en portretdagen die we zelf organiseren, op locatie of in onze portretstudio.",
 };
 
 export const eventsPage = {
@@ -53,16 +53,16 @@ export const eventsPage = {
   heading: ["Events", "& workshops"] as const,
   metaTitle: "Events",
   metaDescription:
-    "Workshops, cursussen en portretdagen van Budding Creative Media in Almere. Bekijk wat eraan komt en waar je je nu voor kunt aanmelden.",
+    "Workshops en portretdagen van Budding Creative Media in Almere. Bekijk wat eraan komt en waar je je nu voor kunt aanmelden.",
   intro:
-    "Een paar keer per jaar organiseren we iets waar je zelf bij kunt zijn: een cursus, een workshop of een portretdag. Klein gehouden, zodat er tijd is voor iedereen.",
+    "We organiseren workshops en portretdagen, op locatie of in onze portretstudio, waarop je jezelf of je team professioneel kunt laten vastleggen.",
   openHeading: "Nu open",
   openEmpty:
     "Op dit moment staat er geen inschrijving open. Laat je naam achter en je hoort het als de volgende datum bekend is.",
   upcomingHeading: "Binnenkort",
   pastHeading: "Geweest",
   pastIntro:
-    "Wat we eerder deden, voor het beeld. Aanmelden kan hier niet meer, maar het meeste komt terug.",
+    "Wat we eerder deden. Aanmelden kan hier niet meer; wil je weten wanneer er weer iets is, laat dan je naam achter.",
   signupLabel: "Aanmelden",
   soonLabel: "Inschrijving opent later",
   moreLabel: "Bekijk de agenda",
@@ -73,104 +73,26 @@ export const eventsPage = {
  * volgt uit `date` en niet uit een veld dat iemand moet omzetten — een event
  * dat voorbij is verhuist dus vanzelf naar het archief.
  *
- * ⚠️ Deze events zijn VERZONNEN, op de mini-shoot na, die er al stond. Ze staan
- * er om te laten zien hoe de agenda werkt. Zolang dit zo is, kondigt de site
- * cursussen aan die niet bestaan en kan iemand zich ervoor melden. Vervang ze
- * door echte data of haal ze weg voordat dit publiek staat.
+ * Alleen wat echt georganiseerd is. Er stonden hier eerder verzonnen cursussen
+ * en workshops om te laten zien hoe de agenda werkt; die zijn eruit, want de
+ * site kondigde daarmee dingen aan die niet bestonden.
+ *
+ * Een nieuw event: zet het hier bovenaan met `signupOpen: true` en een
+ * `image`. Zet daarna "Events" terug in `navLinks` en `footerNav`; zolang er
+ * niets op de rol staat, staat het niet in het menu.
  */
 export const events: readonly EventItem[] = [
   {
-    id: "mobiele-fotografie-basis-najaar",
-    title: "Mobiele fotografie: alles uit je telefoon",
-    kind: "Cursus",
-    description:
-      "Je telefoon kan meer dan je denkt. In één avond leer je licht lezen, bewust kaderen en nabewerken, zodat je voor je eigen socials geen fotograaf meer nodig hebt voor het dagelijkse werk.",
-    date: "2026-09-24",
-    duration: "19:00 tot 22:00",
-    location: "Almere",
-    price: "€ 75,- p.p.",
-    spots: "10 plekken",
-    signupOpen: true,
-    image: {
-      src: "/media/library/zaal-publiek.jpg",
-      alt: "Deelnemers in een zaal tijdens een presentatie",
-      width: 1200,
-      height: 800,
-    },
-  },
-  {
-    id: "mini-shoot-almere-najaar",
+    // Van de eventpagina op Erwins eigen site.
+    id: "mini-shoot-almere-2025",
     title: "Mini-shoot Almere",
     kind: "Portretdag",
     description:
       "In 30 minuten maken we frisse, professionele beelden die je meteen kunt inzetten voor je website en socials. Snel, relaxed en resultaatgericht.",
-    date: "2026-10-14",
-    duration: "30 tot 50 min per persoon",
+    date: "2025-10-14",
+    duration: "30 minuten per tijdslot",
     location: "Almere",
-    price: "€ 145,-",
-    spots: "8 tijdsloten",
-    signupOpen: true,
-    // Hier stond de flexwerkplek van Daily Workspace: geen portret, en met het
-    // logo van dat bedrijf groot op de muur. Op een kaart voor onze eigen
-    // portretdag leest dat alsof zij het organiseren. Dit is echt portretwerk,
-    // met de geportretteerde centraal, dus de uitsnede houdt hem in beeld.
-    image: {
-      src: "/media/cases/studio-portretsessie.jpg",
-      alt: "Portret van een lachende man die springt in een gang met warm goudkleurig licht",
-      width: 1600,
-      height: 1068,
-    },
-  },
-  {
-    id: "mobiele-fotografie-verdieping",
-    title: "Mobiele fotografie: verdieping",
-    kind: "Cursus",
-    description:
-      "Voor wie de basis al doet. We gaan dieper op compositie, kleur en het opbouwen van een serie die als geheel werkt.",
-    date: "2026-11-19",
-    duration: "19:00 tot 22:00",
-    location: "Almere",
-    price: "€ 95,- p.p.",
-    image: {
-      src: "/media/library/presentatie-scherm.jpg",
-      alt: "Presentatie op een scherm tijdens een bijeenkomst",
-      width: 1200,
-      height: 800,
-    },
-  },
-
-  /* Geweest. Deze verhuizen vanzelf naar het archief zodra de datum voorbij is. */
-  {
-    id: "mobiele-fotografie-basis-juni",
-    title: "Mobiele fotografie: alles uit je telefoon",
-    kind: "Cursus",
-    description: "De basiscursus, volgeboekt.",
-    date: "2026-06-11",
-    location: "Almere",
-  },
-  {
-    id: "portretdag-op-locatie",
-    title: "Portretdag op locatie",
-    kind: "Portretdag",
-    description: "Teamportretten op kantoor, in één dag.",
-    date: "2026-04-23",
-    location: "Almere",
-  },
-  {
-    id: "workshop-licht-op-locatie",
-    title: "Workshop licht op locatie",
-    kind: "Workshop",
-    description: "Werken met wat er is, en met één lamp erbij.",
-    date: "2026-03-06",
-    location: "Almere",
-  },
-  {
-    id: "mini-shoot-almere-najaar-2025",
-    title: "Mini-shoot Almere",
-    kind: "Portretdag",
-    description: "De eerste editie van de mini-shoot.",
-    date: "2025-11-21",
-    location: "Almere",
+    price: "Gratis",
   },
 ];
 

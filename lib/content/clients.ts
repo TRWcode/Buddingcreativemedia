@@ -23,8 +23,17 @@ export const clientsIntro = {
  * De logo's staan als witte monochrome PNG's in `public/media/logos/` — in eigen
  * huisstijlkleur zouden ze op de donkere achtergrond onleesbaar zijn of juist
  * alle aandacht opeisen. Eén toon houdt de rij rustig.
+ *
+ * Dezelfde drie als op de oude site. Stapit stond hier eerder, maar dat is de
+ * bouwer van deze site en geen opdrachtgever; die staat als credit in de footer.
  */
 export const clientLogos: readonly ClientLogo[] = [
+  {
+    id: "jijbentm",
+    name: "Jij Bent M",
+    height: "1.9rem",
+    logo: { src: "/media/logos/jijbentm.png", alt: "Jij Bent M", width: 799, height: 182 },
+  },
   {
     id: "aeres",
     name: "Aeres",
@@ -41,12 +50,5 @@ export const clientLogos: readonly ClientLogo[] = [
       width: 218,
       height: 180,
     },
-  },
-  {
-    id: "stapit",
-    name: "Stapit",
-    height: "3rem",
-    href: "https://stapit.com",
-    logo: { src: "/media/logos/stapit.png", alt: "Stapit", width: 422, height: 352 },
   },
 ];

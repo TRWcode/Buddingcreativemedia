@@ -3,7 +3,6 @@ import {
   casesHref,
   contactHref,
   dienstenHref,
-  eventsHref,
   overOnsHref,
   portfolioHref,
   privacyHref,
@@ -47,7 +46,7 @@ export const footerNav: readonly NavLink[] = [
   { label: "Diensten", href: dienstenHref },
   { label: "Portfolio", href: portfolioHref },
   { label: "Cases", href: casesHref },
-  { label: "Events", href: eventsHref },
+  // Events: zie de toelichting bij `navLinks` in site.ts.
   { label: "Over Ons", href: overOnsHref },
   { label: "Contact", href: contactHref },
 ];

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import { CaseCard } from "@/components/sections/CaseCard";
 import { ContactCta } from "@/components/sections/ContactCta";
+import { PageIntro, pageIntroTop } from "@/components/layout/PageIntro";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { MaskedLines } from "@/components/ui/MaskedLines";
-import { Reveal } from "@/components/ui/Reveal";
 import { Stagger, StaggerItem } from "@/components/ui/Stagger";
-import { fadeIn } from "@/lib/motion";
 import { caseStudies, casesIntro, toCaseCard } from "@/lib/content/cases";
 
 export const metadata: Metadata = {
@@ -19,28 +16,8 @@ export const metadata: Metadata = {
 export default function CasesPage() {
   return (
     <>
-      <Container
-        as="section"
-        id="top"
-        className="pb-section-sm pt-[clamp(8rem,20vh,11rem)]"
-      >
-        <Reveal trigger="mount" variants={fadeIn} className="mb-6">
-          <Eyebrow>{casesIntro.eyebrow}</Eyebrow>
-        </Reveal>
-
-        <h1 className="font-display text-[clamp(2.75rem,11vw,6.5rem)] font-bold uppercase leading-[0.92] tracking-headline">
-          <MaskedLines lines={[{ text: "Onze" }, { text: "Cases", accent: true }]} delay={0.15} />
-        </h1>
-
-        <Reveal
-          as="p"
-          trigger="mount"
-          variants={fadeIn}
-          delay={0.8}
-          className="mt-8 max-w-[30rem] text-[1.08rem] leading-[1.6] text-muted"
-        >
-          {casesIntro.description}
-        </Reveal>
+      <Container as="section" id="top" className={`pb-[clamp(2rem,5vh,3.5rem)] ${pageIntroTop}`}>
+        <PageIntro eyebrow={casesIntro.eyebrow} lines={["Onze", "Cases"]} intro={casesIntro.description} />
       </Container>
 
       <Container as="section" aria-label="Alle cases" className="pb-section">

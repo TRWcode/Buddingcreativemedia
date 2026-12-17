@@ -38,7 +38,7 @@ export const story = {
     "Budding Creative Media maakt fotografie, video en visuele verhalen, vanuit Almere en door het hele land. Van eventregistraties en portretten tot bedrijfscontent zoals promotievideo's, reels en aftermovies. Onze kracht ligt in sterke communicatie, creativiteit en het vermogen om mensen op hun gemak te stellen.",
     "Achter Budding Creative Media staat Erwin Budding, fotograaf en videomaker. Zijn reis begon in 2007 tijdens een backpackavontuur door Azië, waar hij met een eenvoudige camera de magie van zijn reis probeerde vast te leggen. De foto's lieten niet zien wat hij écht had gezien, en dus verdiepte hij zich in fotografie. Wat begon als een persoonlijke ontdekkingstocht, groeide uit tot zijn vak.",
     "Erwin werkt samen met vaste specialisten, zoals een animator, een creative designer, een websitebouwer en andere foto- en videografen. Zo kunnen we snel schakelen en ook grotere opdrachten aan. Naast zijn werk is Erwin vader van twee dochters, die hem elke dag inspireren.",
-    "Daarnaast organiseren we een paar keer per jaar zelf iets: een workshop, een cursus of een portretdag. Wil je ons eerst aan het werk zien voordat je iets laat maken, dan is dat een goede plek om te beginnen.",
+    "Daarnaast organiseren we zelf workshops en portretdagen, op locatie of in onze portretstudio. Wil je ons eerst aan het werk zien voordat je iets laat maken, dan is dat een goede plek om te beginnen.",
   ],
 } as const;
 
